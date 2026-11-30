@@ -713,7 +713,8 @@ legend{font-size:12px;color:var(--soft);padding:0;margin-bottom:8px}
             <div class="cta" id="cCta">
               <button class="btn" type="button" id="cOpen" data-open="brand:0">Scheda brand
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-              <button class="btn ghost" type="button" data-contact="Distribuzione">Distribuzione</button>
+              <a class="btn ghost" id="cPage" href="/talisman/">Pagina brand</a>
+              <button class="btn ghost" type="button" id="cDist" data-contact="Distribuzione" hidden>Distribuzione</button>
             </div>
           </article>
         </div>
@@ -953,7 +954,7 @@ const BRANDS = [
   { id:'talisman', scene:{src:'assets/img/founder_bg.webp',pos:'40% 50%'}, name:'Talisman', em:'Tequila', list:'Talisman Tequila', kicker:'Tequila Añejo',
     text:"Una tequila premium sviluppata da Gabriel & Spirits, che unisce qualità del prodotto, posizionamento contemporaneo e potenziale sui mercati internazionali.",
     meta:['Tequila Añejo','100% agave','Jalisco, Messico'], img:'assets/img/b_talisman.webp',
-    href:BASE+'talismantequilabytristantate', bg:['#5b3418','#1d0f06'], dust:'#e7b67a', parts:['leaf','lime'], glb:'assets/models/talisman.json', talisman:true, fit:.82,
+    href:'/talisman/', bg:['#5b3418','#1d0f06'], dust:'#e7b67a', parts:['leaf','lime'], glb:'assets/models/talisman.json', talisman:true, fit:.82,
     bottle:{ profile:[[0,0],[.62,0],[.66,.05],[.66,2.1],[.62,2.3],[.3,2.5],[.22,2.62],[.22,2.86]], flatZ:.5,
       glass:{tint:'#ffffff',op:.22}, liquid:{color:'#b5651f',level:2.25,op:.92}, cap:{r:.27,h:.42,color:'#1a1410',metal:.2,rough:.35},
       label:{type:'band',y0:.45,y1:1.62,arc:1.1,bg:'#0d0b0a',fg:'#d8b878',sub:'Tequila Añejo'} } },
@@ -975,7 +976,7 @@ const BRANDS = [
   { id:'hepic', scene:{src:'assets/img/s_hepic.webp',pos:'50% 18%'}, name:'Hepic', em:'Tequila', list:'Hepic Tequila', kicker:'Tequila by Haze Hepi',
     text:"Una tequila premium con un'identità riconoscibile e un posizionamento pensato per mercati internazionali selezionati.",
     meta:['Tequila Blanco','Haze Hepi'], img:'assets/img/b_hepic.webp',
-    href:BASE+'hepic-tequila', bg:['#1a3b3c','#071313'], dust:'#cfe0c6', parts:['leaf','lime'], glb:'assets/models/hepic.json', glbRot:Math.PI*1.5,
+    href:'/hepic/', bg:['#1a3b3c','#071313'], dust:'#cfe0c6', parts:['leaf','lime'], glb:'assets/models/hepic.json', glbRot:Math.PI*1.5,
     bottle:{ profile:[[0,0],[.5,0],[.64,.22],[.71,.7],[.71,1.5],[.6,1.95],[.25,2.25],[.21,2.32],[.21,2.62]],
       glass:{tint:'#ffffff',op:.22}, liquid:{color:'#eef3f2',level:1.85,op:.18}, cap:{r:.26,h:.45,color:'#0e0e0e',metal:.3,rough:.4},
       label:{type:'band',y0:.55,y1:1.45,arc:1.2,bg:'#0b0b0b',fg:'#cfd3d8',sub:'Tequila'} } },
@@ -1785,7 +1786,7 @@ function fitBackdrop(){ const cam=L.bottle.cam, d=cam.position.z-backdrop.positi
   const t=backdropMat.map; if(!t||!t.image) return; const ia=t.image.width/t.image.height, va=w/h;
   if(ia>va){ t.repeat.set(va/ia,1); t.offset.set((1-va/ia)/2,0); } else { t.repeat.set(1,ia/va); t.offset.set(0,(1-ia/va)/2); } }
 function blurOn(){ $('cvBottle').style.filter=spin.blur>.2?`blur(${spin.blur.toFixed(1)}px)`:'none'; }
-function fillCopy(b,i){ $('cKick').textContent=b.kicker; $('cName').innerHTML=`${b.name} <em>${b.em}</em>`; $('cText').textContent=b.text; $('cOpen').dataset.open='brand:'+i; }
+function fillCopy(b,i){ $('cKick').textContent=b.kicker; $('cName').innerHTML=`${b.name} <em>${b.em}</em>`; $('cText').textContent=b.text; $('cOpen').dataset.open='brand:'+i; const loc=b.href.startsWith('/'); $('cPage').hidden=!loc; $('cPage').href=b.href; $('cDist').hidden=loc; }
 function markBrand(i){
   listBtns.forEach((bt,k)=>bt.setAttribute('aria-current',String(k===i)));
   $('cNum').textContent=String(i+1).padStart(2,'0');
